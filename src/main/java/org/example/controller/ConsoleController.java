@@ -25,6 +25,7 @@ public class ConsoleController {
             switch (scanner.nextLine().trim()) {
                 case "1" -> showAll();
                 case "2" -> showFiltered();
+                case "3" -> showSorted();
                 case "0" -> running = false;
                 default -> System.out.println("Invalid option");
             }
@@ -34,6 +35,7 @@ public class ConsoleController {
     private void printMenu() {
         System.out.println("1. Show all tributes");
         System.out.println("2. Filter by district");
+        System.out.println("3. Show sorted tributes");
         System.out.println("0. Exit");
         System.out.print("Option: ");
     }
@@ -49,6 +51,9 @@ public class ConsoleController {
         System.out.print("Input district: ");
         String district = scanner.nextLine().trim();
         tributeService.filterActiveBydistrict(district).forEach(System.out::println);
+    }
+    private void showSorted() {
+        tributeService.getSorted().forEach(System.out::println);
     }
     // TODO >>> STOP! COMMIT TASK 1 NOW <<<  git add . && git commit -m "Task 1: read JSON and print data" && git push
 }
