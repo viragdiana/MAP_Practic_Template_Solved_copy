@@ -9,6 +9,7 @@ import org.example.model.Tribute;
 import org.example.repository.TextFileWriter;
 import java.util.List;
 import org.example.model.Event;
+import java.util.Map;
 
 public class ConsoleController {
     private final TributeService tributeService;
@@ -18,6 +19,8 @@ public class ConsoleController {
     private static final String SORTED_FILE = "tributes_sorted.txt";
     private final TextFileWriter fileWriter = new TextFileWriter();
     private static final int FIRST_EVENTS = 5;
+    private static final int TOP_COUNT = 5;
+
 
     public ConsoleController(TributeService tributeService, EventService eventService,
                              Repository<Gift> giftRepository) {
@@ -36,6 +39,7 @@ public class ConsoleController {
                 case "3" -> showSorted();
                 case "4" -> saveSorted();
                 case "5" -> showComputedPoints();
+                case "6" -> showRanking();
                 case "0" -> running = false;
                 default -> System.out.println("Invalid option");
             }
@@ -43,13 +47,15 @@ public class ConsoleController {
     }
 
     private void printMenu() {
+        System.out.println();
         System.out.println("1. Show all tributes");
         System.out.println("2. Filter by district");
         System.out.println("3. Show sorted tributes");
-        System.out.println("4. Save sorted list to file");
+        System.out.println("4. Save sorted list to `file`");
         System.out.println("5. Show computed points");
         System.out.println("0. Exit");
         System.out.print("Option: ");
+        System.out.println();
     }
 
     // TODO TASK 1: change the texts, then compare the output with the PDF
@@ -79,6 +85,15 @@ public class ConsoleController {
         for (Event event : eventService.getFirst(FIRST_EVENTS)) {
             System.out.printf("Event %d -> rawPoints=%d -> computedPoints=%d%n",
                     event.getId(), event.getPoints(), eventService.computePoints(event));
+        }
+    }
+    // Task 6
+    private void showRanking() {
+        List<Map.Entry<Tribute, Integer>> top =
+                tributeService.getTop(TOP_COUNT, eventService, giftRepository.findAll());
+        System.out.println("Top " + TOP_COUNT + " Tributes:");
+        for (int i = 0; i < top.size(); i++) {
+            System.out.printf("%d. %s -> %d%n", i + 1, top.get(i).getKey().getName(), top.get(i).getValue());
         }
     }
     // TODO >>> STOP! COMMIT TASK 1 NOW <<<  git add . && git commit -m "Task 1: read JSON and print data" && git push
