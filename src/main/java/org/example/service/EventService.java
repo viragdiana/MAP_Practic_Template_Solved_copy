@@ -15,4 +15,20 @@ public class EventService {
     public List<Event> getAll() {
         return eventRepository.findAll();
     }
+    public List<Event> getFirst(int count) {
+        return eventRepository.findAll().stream()
+                .limit(count)
+                .toList();
+    }
+
+    public int computePoints(Event event) {
+        return switch (event.getType()) {
+            case FOUND_SUPPLIES -> event.getPoints() + 2 * event.getDay();
+            case INJURED -> event.getPoints() - event.getDay();
+            case ATTACK -> event.getPoints() * 2 + event.getDay();
+            case HELPED_ALLY -> event.getPoints() + 5;
+            case SPONSORED -> event.getPoints() + 10;
+
+        };
+    }
 }

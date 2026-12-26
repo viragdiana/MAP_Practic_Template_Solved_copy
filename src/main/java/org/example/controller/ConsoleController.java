@@ -8,7 +8,7 @@ import java.util.Scanner;
 import org.example.model.Tribute;
 import org.example.repository.TextFileWriter;
 import java.util.List;
-
+import org.example.model.Event;
 
 public class ConsoleController {
     private final TributeService tributeService;
@@ -17,6 +17,7 @@ public class ConsoleController {
     private final Scanner scanner = new Scanner(System.in);
     private static final String SORTED_FILE = "tributes_sorted.txt";
     private final TextFileWriter fileWriter = new TextFileWriter();
+    private static final int FIRST_EVENTS = 5;
 
     public ConsoleController(TributeService tributeService, EventService eventService,
                              Repository<Gift> giftRepository) {
@@ -34,6 +35,7 @@ public class ConsoleController {
                 case "2" -> showFiltered();
                 case "3" -> showSorted();
                 case "4" -> saveSorted();
+                case "5" -> showComputedPoints();
                 case "0" -> running = false;
                 default -> System.out.println("Invalid option");
             }
@@ -45,6 +47,7 @@ public class ConsoleController {
         System.out.println("2. Filter by district");
         System.out.println("3. Show sorted tributes");
         System.out.println("4. Save sorted list to file");
+        System.out.println("5. Show computed points");
         System.out.println("0. Exit");
         System.out.print("Option: ");
     }
@@ -70,6 +73,13 @@ public class ConsoleController {
                 .map(Tribute::toString)
                 .toList();
         fileWriter.write(SORTED_FILE, lines);
+    }
+    // Task 5: compute points
+    private void showComputedPoints() {
+        for (Event event : eventService.getFirst(FIRST_EVENTS)) {
+            System.out.printf("Event %d -> rawPoints=%d -> computedPoints=%d%n",
+                    event.getId(), event.getPoints(), eventService.computePoints(event));
+        }
     }
     // TODO >>> STOP! COMMIT TASK 1 NOW <<<  git add . && git commit -m "Task 1: read JSON and print data" && git push
 }
