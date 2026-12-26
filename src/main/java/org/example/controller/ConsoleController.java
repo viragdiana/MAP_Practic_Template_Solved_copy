@@ -4,12 +4,13 @@ import org.example.model.Gift;
 import org.example.repository.Repository;
 import org.example.service.TributeService;
 import org.example.service.EventService;
+import java.util.Scanner;
 
 public class ConsoleController {
     private final TributeService tributeService;
     private final EventService eventService;
     private final Repository<Gift> giftRepository;
-
+    private final Scanner scanner = new Scanner(System.in);
     public ConsoleController(TributeService tributeService, EventService eventService,
                              Repository<Gift> giftRepository) {
         this.tributeService = tributeService;
@@ -18,7 +19,23 @@ public class ConsoleController {
     }
 
     public void run() {
-        showAll();
+        boolean running = true;
+        while (running) {
+            printMenu();
+            switch (scanner.nextLine().trim()) {
+                case "1" -> showAll();
+                case "2" -> showFiltered();
+                case "0" -> running = false;
+                default -> System.out.println("Invalid option");
+            }
+        }
+    }
+
+    private void printMenu() {
+        System.out.println("1. Show all tributes");
+        System.out.println("2. Filter by district");
+        System.out.println("0. Exit");
+        System.out.print("Option: ");
     }
 
     // TODO TASK 1: change the texts, then compare the output with the PDF
@@ -27,6 +44,11 @@ public class ConsoleController {
         System.out.println("Events loaded: " + eventService.getAll().size());
         System.out.println("Gifts loaded: " + giftRepository.findAll().size());
         tributeService.getAll().forEach(System.out::println);
+    }
+    private void showFiltered() {
+        System.out.print("Input district: ");
+        String district = scanner.nextLine().trim();
+        tributeService.filterActiveBydistrict(district).forEach(System.out::println);
     }
     // TODO >>> STOP! COMMIT TASK 1 NOW <<<  git add . && git commit -m "Task 1: read JSON and print data" && git push
 }
