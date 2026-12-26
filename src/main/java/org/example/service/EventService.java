@@ -2,7 +2,10 @@ package org.example.service;
 
 import org.example.model.Event;
 import org.example.repository.Repository;
-
+import org.example.model.EventType;
+import java.util.EnumMap;
+import java.util.Map;
+import java.util.stream.Collectors;
 import java.util.List;
 
 public class EventService {
@@ -30,5 +33,14 @@ public class EventService {
             case SPONSORED -> event.getPoints() + 10;
 
         };
+    }
+    public List<String> createReport() {
+        Map<EventType, Long> counts = eventRepository.findAll().stream()
+                .collect(Collectors.groupingBy(Event::getType,
+                        () -> new EnumMap<>(EventType.class), Collectors.counting()));
+
+        return counts.entrySet().stream()
+                .map(entry -> entry.getKey() + " -> " + entry.getValue())
+                .toList();
     }
 }

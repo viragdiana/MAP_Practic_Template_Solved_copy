@@ -20,6 +20,7 @@ public class ConsoleController {
     private final TextFileWriter fileWriter = new TextFileWriter();
     private static final int FIRST_EVENTS = 5;
     private static final int TOP_COUNT = 5;
+    private static final String REPORT_FILE = "arena_report.txt";
 
 
     public ConsoleController(TributeService tributeService, EventService eventService,
@@ -40,6 +41,7 @@ public class ConsoleController {
                 case "4" -> saveSorted();
                 case "5" -> showComputedPoints();
                 case "6" -> showRanking();
+                case "7" -> saveReport();
                 case "0" -> running = false;
                 default -> System.out.println("Invalid option");
             }
@@ -51,14 +53,15 @@ public class ConsoleController {
         System.out.println("1. Show all tributes");
         System.out.println("2. Filter by district");
         System.out.println("3. Show sorted tributes");
-        System.out.println("4. Save sorted list to `file`");
+        System.out.println("4. Save sorted list");
         System.out.println("5. Show computed points");
+        System.out.println("6. Show ranking");
+        System.out.println("7. Save report");
         System.out.println("0. Exit");
         System.out.print("Option: ");
         System.out.println();
     }
 
-    // TODO TASK 1: change the texts, then compare the output with the PDF
     private void showAll() {
         System.out.println("Tributes loaded: " + tributeService.getAll().size());
         System.out.println("Events loaded: " + eventService.getAll().size());
@@ -96,5 +99,9 @@ public class ConsoleController {
             System.out.printf("%d. %s -> %d%n", i + 1, top.get(i).getKey().getName(), top.get(i).getValue());
         }
     }
-    // TODO >>> STOP! COMMIT TASK 1 NOW <<<  git add . && git commit -m "Task 1: read JSON and print data" && git push
+    // Task 7
+    private void saveReport() {
+        fileWriter.write(REPORT_FILE, eventService.createReport());
+    }
+
 }
